@@ -9,11 +9,13 @@ import JourneySection from "@/components/marketing/JourneySection";
 import CaseStudiesSection from "@/components/marketing/CaseStudiesSection";
 import PortalCta from "@/components/marketing/PortalCta";
 import BookingSection from "@/components/marketing/BookingSection";
+import HomeMotion from "@/components/marketing/HomeMotion";
 import { specializationGroups } from "@/data/marketing/specializations";
 
 export default function HomePage() {
   return (
-    <>
+    <div className="home-page">
+      <HomeMotion />
       <HeaderScrollState />
       <MarketingHeader />
       <main id="home">
@@ -27,6 +29,6 @@ export default function HomePage() {
         <BookingSection />
       </main>
       <MarketingFooter />
-    </>
+    </div>
   );
 }

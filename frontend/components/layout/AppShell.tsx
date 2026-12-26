@@ -21,6 +21,7 @@ export function AppShell({ children, title, eyebrow, mode = "provider" }: { chil
           <div><p className="app-eyebrow">{eyebrow}</p><h1>{title}</h1>{isPatient ? <p>Simple guidance for today, your next session and your recovery journey.</p> : <p>Here's what needs your attention today.</p>}</div>
           <div className="app-top-actions"><Link className="button secondary" href="/">Public Site</Link><Link className="button primary" href={isPatient ? "/patient/exercises" : "/provider/cases/new"}>{isPatient ? "Start Today's Rehab" : "Create Case"}</Link></div>
         </header>
+        <nav className="app-mobile-nav" aria-label={`${mode} mobile navigation`}>{nav.map(([label, href, Icon]) => <Link key={href} href={href}><Icon size={16} />{label}</Link>)}</nav>
         {children}
       </div>
       {isPatient ? <nav className="patient-bottom-nav" aria-label="Patient quick navigation">{patientNav.slice(0, 5).map(([label, href, Icon]) => <Link key={href} href={href}><Icon size={18} /><span>{label}</span></Link>)}</nav> : null}

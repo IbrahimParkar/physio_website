@@ -1,9 +1,15 @@
-import { ArrowRight } from "lucide-react";
-import ClinicalRehabilitationMarquee from "@/components/marketing/ClinicalRehabilitationMarquee";
+"use client";
 
-type SpecializationGroup = readonly { title: string; cards: readonly (readonly [string, string])[] }[];
+import { useState } from "react";
+import ClinicalRehabilitationMarquee from "@/components/marketing/ClinicalRehabilitationMarquee";
+import SpecialtyFlipCard from "@/components/marketing/SpecialtyFlipCard";
+import type { SpecializationCard } from "@/data/marketing/specializations";
+
+type SpecializationGroup = readonly { title: string; cards: readonly SpecializationCard[] }[];
 
 export default function SpecializationsSection({ groups }: { groups: SpecializationGroup }) {
+  const [flippedTitle, setFlippedTitle] = useState<string | null>(null);
+
   return (
     <section id="specializations" className="section compact-section specialties-section">
       <div className="specialties-intro">
@@ -14,13 +20,24 @@ export default function SpecializationsSection({ groups }: { groups: Specializat
       <div className="specialty-groups">
         {groups.map((group, groupIndex) => (
           <div className={`specialty-group specialty-group-${groupIndex + 1}`} key={group.title}>
-            <div className="specialty-group-heading"><p>{group.title}</p><span>{String(groupIndex + 1).padStart(2, '0')}</span></div>
-            {groupIndex <= 1 ? <ClinicalRehabilitationMarquee cards={group.cards} /> : <div className="specialty-card-grid">
-              {group.cards.map(([title, image], index) => <article className="specialty-image-card" key={title}>
-                <img src={image} alt="" loading="lazy" />
-                <div className="specialty-image-card-content"><span>{String(index + 1).padStart(2, '0')}</span><h3>{title}</h3><a href="#request-assessment">Explore <ArrowRight size={16} /></a></div>
-              </article>)}
-            </div>}
+            <div className="specialty-group-heading"><p>{group.title}</p><span>{String(groupIndex + 1).padStart(2, "0")}</span></div>
+            {groupIndex <= 1 ? (
+              <ClinicalRehabilitationMarquee cards={group.cards} label={group.title} />
+            ) : (
+              <div className="specialty-card-grid specialty-card-grid-flip">
+                {group.cards.map(([title, image, description], index) => (
+                  <SpecialtyFlipCard
+                    key={title}
+                    title={title}
+                    image={image}
+                    description={description}
+                    index={index}
+                    flipped={flippedTitle === title}
+                    onFlip={() => setFlippedTitle((current) => (current === title ? null : title))}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         ))}
       </div>
