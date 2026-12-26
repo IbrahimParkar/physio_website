@@ -2,8 +2,7 @@
 
 .site-header {
   overflow: visible;
-  background: rgba(244, 250, 252, .78);
-  backdrop-filter: blur(16px);
+  background: transparent;
 }
 
 .mobile-nav-toggle {

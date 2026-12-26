@@ -18,6 +18,15 @@ const cormorant = Cormorant_Garamond({
 export const metadata: Metadata = {
   title: "DrTAPhysio | Dr. Talha Parkar",
   description: "Premium physiotherapy, rehabilitation, and tele-rehabilitation care in Mumbai by Dr. Talha Parkar.",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png", sizes: "192x192" },
+      { url: "/assets/brand/logo-square.jpg", type: "image/jpeg" },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180" }],
+    shortcut: "/favicon.ico",
+  },
   openGraph: {
     title: "DrTAPhysio | Dr. Talha Parkar",
     description: "Structured physiotherapy, rehabilitation, tele-rehab programs, patient portal and clinician-led recovery tracking.",

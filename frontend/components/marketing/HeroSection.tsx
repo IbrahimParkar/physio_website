@@ -25,9 +25,10 @@ export default function HeroSection() {
         <Image
           src="/assets/photos/professional-photo.png"
           alt="Dr. Talha Parkar - physiotherapy and rehabilitation specialist"
-          fill
+          width={1254}
+          height={1254}
           priority
-          sizes="(max-width: 700px) 92vw, (max-width: 1024px) 70vw, 42vw"
+          sizes="(max-width: 700px) 86vw, (max-width: 1024px) 420px, 520px"
         />
       </div>
     </section>
