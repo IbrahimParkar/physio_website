@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { CalendarCheck, ClipboardPlus } from "lucide-react";
 
 export default function HeroSection() {
@@ -21,7 +22,13 @@ export default function HeroSection() {
         </div>
       </div>
       <div className="hero-composition">
-        <img src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/assets/photos/professional-photo.png`} alt="Dr. Talha Parkar - physiotherapy and rehabilitation specialist" />
+        <Image
+          src="/assets/photos/professional-photo.png"
+          alt="Dr. Talha Parkar - physiotherapy and rehabilitation specialist"
+          fill
+          priority
+          sizes="(max-width: 700px) 92vw, (max-width: 1024px) 70vw, 42vw"
+        />
       </div>
     </section>
   );

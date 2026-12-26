@@ -113,8 +113,8 @@
 }
 
 @keyframes homePortraitFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+  0%, 100% { transform: scale(var(--hero-portrait-scale, 1.16)) translateY(-4px); }
+  50% { transform: scale(var(--hero-portrait-scale, 1.16)) translateY(-14px); }
 }
 
 @keyframes homeGlowPulse {
